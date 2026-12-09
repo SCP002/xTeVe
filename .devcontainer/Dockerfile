@@ -5,6 +5,9 @@ FROM golang:1.27.3-bookworm
 
 ENV GOTOOLCHAIN=auto
 
+ARG GOPROXY=https://proxy.golang.org,direct
+ENV GOPROXY=${GOPROXY}
+
 # ffmpeg, vlc-bin: external buffer options in xTeVe
 # libxml2-utils (xmllint), python3-lxml, python3-pip: checking XMLTV files against the XMLTV DTD
 RUN apt-get update \

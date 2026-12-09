@@ -1,7 +1,10 @@
 # xTeVe in Docker: docker compose up -d
 services:
   xteve:
-    build: .
+    build:
+      context: .
+      args:
+        GOPROXY: ${GOPROXY:-https://goproxy.cn|https://goproxy.io|direct}
     image: xteve
     container_name: xteve
     restart: unless-stopped
