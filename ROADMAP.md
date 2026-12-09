@@ -66,3 +66,25 @@ Tests:
 - xteve.xml: the channel IDs match `tvg-id` of the M3U.
 - An SSDP test: an M-SEARCH for `upnp:rootdevice` gets an answer with the `LOCATION` of `device.xml`.
 - A manual check with each client in Docker (host networking for discovery), recorded in section 1.
+
+## 5. Docker image on GHCR
+
+The old image on Docker Hub is outdated and is not built from this repository. `release.yml` builds only the
+binaries, and `compose.yaml` builds the image locally.
+
+- Remove the old image from Docker Hub (or mark it deprecated with a pointer to the new one).
+- Build the image from `Dockerfile` in the release workflow and publish it to `ghcr.io` (`packages: write`), tagged
+  with the version and `latest`, for `linux/amd64` and `linux/arm64`; attest its provenance like the binaries.
+- Let `compose.yaml` use the published image by default, with a local build as an option, and update the README.
+
+## 6. Channel name matching for the EPG
+
+The automatic mapping by name (`findXMLTVChannel` in `internal/epg/xepg.go`) compares names ignoring case and spaces
+only, so a channel named in Latin letters does not match a display name in Cyrillic and vice versa (`Pervyi kanal` /
+`Первый канал`), and neither do names that differ in punctuation, `ё`/`е` or suffixes like `HD`, `+2`.
+
+- Check how the playlists and EPG sources of section 1 name the same channels, and which of them stay unmapped.
+- Normalize both sides before comparing: transliterate Cyrillic to Latin, fold `ё` to `е`, drop punctuation and
+  agreed suffixes (quality, time shift only where the EPG has no such channel).
+- Keep an exact match preferred over a normalized one, so channels that differ only in a suffix are not mixed up.
+- Table tests with real name pairs, and a count of mapped channels before and after with epg.one.
