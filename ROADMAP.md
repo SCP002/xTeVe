@@ -34,11 +34,24 @@ The state of `src` is split into `internal/logger`, `system`, `config`, `buffer`
 race scenarios with a real playlist (PMS and XEPG) find no race anymore. The image cache downloads without holding
 its lock, and the buffer sends its headers to slow sources after 3 s and answers `502` when a source fails before.
 
+Still open:
+
+- Use `r.BasicAuth()` to parse the HTTP Authorization header. Keep Base64 wherever the protocol or file format
+  requires it, including HTTP Basic authentication.
+- Phase out the legacy HMAC-SHA256 scheme for usernames and passwords. Preserve access for existing users while
+  migrating usernames and keep upgrading legacy password hashes to bcrypt on successful login.
+
 ## 3. Web UI
 
 The web UI was rewritten in `web/` (Svelte 5, Vite, TypeScript, Tailwind, shadcn-svelte) and replaced the old one at
 `/web/`; the WebSocket protocol (`/data/`) stayed. Every page was checked against a running xTeVe, the mapping also
 with 3000 channels.
+
+Still open:
+
+- Move logo uploads and backup restores from Base64 in WebSocket JSON messages to HTTP uploads. Stream files
+  with size limits and preserve the existing access checks. Once the web UI uses the new endpoints, remove the
+  `base64` field from the WebSocket API.
 
 ## 4. Plex, Jellyfin, Emby and Kodi
 
