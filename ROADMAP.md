@@ -38,8 +38,8 @@ Still open:
 
 - Use `r.BasicAuth()` to parse the HTTP Authorization header. Keep Base64 wherever the protocol or file format
   requires it, including HTTP Basic authentication.
-- Phase out the legacy HMAC-SHA256 scheme for usernames and passwords. Preserve access for existing users while
-  migrating usernames and keep upgrading legacy password hashes to bcrypt on successful login.
+- Remove legacy HMAC-SHA256 hashing for usernames and passwords. Use bcrypt for passwords. Accounts using the
+  legacy scheme are unsupported and must be recreated.
 
 ## 3. Web UI
 
