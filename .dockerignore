@@ -6,8 +6,6 @@ compose.dev.yaml
 /.git/
 /.github/
 /.vscode/
-/.claude/
-/CLAUDE.md
 /build/
 # The web UI is built in its own stage
 /web/node_modules/

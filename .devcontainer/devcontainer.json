@@ -48,7 +48,6 @@
       },
       "extensions": [
         "golang.go",
-        "anthropic.claude-code",
         "svelte.svelte-vscode",
         "esbenp.prettier-vscode",
         "bradlc.vscode-tailwindcss"
